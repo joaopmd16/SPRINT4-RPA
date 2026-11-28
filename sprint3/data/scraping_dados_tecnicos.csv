@@ -1,0 +1,49 @@
+categoria,campo_1,campo_2,campo_3,campo_4
+comparacao_tipos_motor,Brushed DC,Simple speed control Low initial cost,Maintenance (brushes) Medium lifespan Costly commutator and brushes,Steel mills Paper making machines Treadmill exercisers Automotive accessories
+comparacao_tipos_motor,Brushless DC motor (BLDC or BLDM),Long lifespan Low maintenance High efficiency,Higher initial cost Requires EC controller with closed-loop control,"Rigid (""hard"") disk drives CD/DVD players Electric vehicles RC Vehicles UAVs"
+comparacao_tipos_motor,Switched reluctance motor (SRM),Long lifespan Low maintenance High efficiency No permanent magnets Low cost Simple construction,Mechanical resonance possible High iron losses Open or vector control and parallel operation impossible Requires EC controller [ 85 ],Appliances Electric Vehicles Textile mills Aircraft applications
+comparacao_tipos_motor,Universal motor,High starting torque Compact High speed,Maintenance (brushes) Shorter lifespan Usually acoustically noisy Only small ratings are economical,Handheld power tools Blenders Vacuum cleaners Insulation blowers
+comparacao_tipos_motor,"AC polyphase squirrel-cage or wound-rotor induction motor (SCIM or WRIM, resp.)",Self-starting Low cost Robust Reliable Ratings to 1+ MW Standardized types,High starting current Lower efficiency due to need for magnetization,"Fixed-speed (traditionally) SCIM the world's workhorse especially in low-performance applications of all types Variable-speed (traditionally) low-performance variable-torque pumps, fans, blowers and compressors. Variable-speed (increasingly) other high-performance constant-torque and constant-power or dynamic loads."
+comparacao_tipos_motor,AC SCIM split-phase capacitor-start,High power high starting torque,Speed slightly below synchronous Starting switch or relay required,Appliances Stationary Power Tools
+comparacao_tipos_motor,AC SCIM split-phase capacitor-run,Moderate power High starting torque No starting switch Comparatively long life,Speed slightly below synchronous Slightly more costly,Industrial blowers Industrial machinery
+comparacao_tipos_motor,"AC SCIM split-phase, auxiliary start winding",Moderate power Low starting torque,Speed slightly below synchronous Starting switch or relay required,Appliances Stationary power tools
+comparacao_tipos_motor,AC induction shaded-pole motor,Low cost Long life,Speed slightly below synchronous Low starting torque Small ratings low efficiency,Fans appliances record players
+comparacao_tipos_motor,Wound-rotor synchronous motor (WRSM),Synchronous speed Inherently more efficient,More costly Low power factor,Industrial motors
+comparacao_tipos_motor,Hysteresis motor,Accurate speed control Low noise No vibration High starting torque,Very low efficiency,Clocks Timers Sound producing or recording equipment Hard drive Capstan drive
+comparacao_tipos_motor,Synchronous reluctance motor (SyRM),"Equivalent to SCIM except more robust, more efficient, runs cooler, smaller footprint Competes with PM synchronous motor without demagnetization issues",Requires a controller Not widely available High cost,Appliances Electric vehicles Textile mills Aircraft applications
+comparacao_tipos_motor,Pancake or axial rotor motors [ 81 ],Compact design Simple speed control,Medium cost Medium lifespan,Office Equipment Fans/Pumps Fast industrial and military servos
+comparacao_tipos_motor,Stepper motor,Precision positioning High holding torque,Some can be costly Require a controller,Positioning in printers and floppy disc drives; industrial machine tools
+parametros_motor_inducao,,,Units,
+parametros_motor_inducao,f {\displaystyle f},stator source frequency,Hz,
+parametros_motor_inducao,f s {\displaystyle f_{\text{s}}},stator synchronous frequency,Hz,
+parametros_motor_inducao,n r {\displaystyle n_{\text{r}}},rotor speed in revolutions per minute,rpm,
+parametros_motor_inducao,n s {\displaystyle n_{\text{s}}},synchronous speed in revolutions per minute,rpm,
+parametros_motor_inducao,I s {\displaystyle I_{\text{s}}},stator or primary current,A,
+parametros_motor_inducao,I r ′ {\displaystyle I_{\text{r}}'},rotor or secondary current referred to stator side,A,
+parametros_motor_inducao,I m {\displaystyle I_{\text{m}}},magnetizing current,A,
+parametros_motor_inducao,P em {\displaystyle P_{\text{em}}},electromechanical power,W or hp,
+parametros_motor_inducao,P gap {\displaystyle P_{\text{gap}}},air gap power,W,
+parametros_motor_inducao,P r {\displaystyle P_{\text{r}}},rotor copper losses,W,
+parametros_motor_inducao,P o {\displaystyle P_{\text{o}}},input power,W,
+parametros_motor_inducao,P h {\displaystyle P_{\text{h}}},core loss,W,
+parametros_motor_inducao,P f {\displaystyle P_{\text{f}}},friction and windage loss,W,
+parametros_motor_inducao,P rl {\displaystyle P_{\text{rl}}},running light watts input,W,
+parametros_motor_inducao,P sl {\displaystyle P_{\text{sl}}},stray-load loss,W,
+parametros_motor_inducao,"R s , X s {\displaystyle R_{\text{s}},X_{\text{s}}}",stator or primary resistance and leakage reactance,Ω,
+parametros_motor_inducao,"R r ′ , X r ′ {\displaystyle R_{\text{r}}',X_{\text{r}}'}",rotor or secondary resistance & leakage reactance referred to the stator side,Ω,
+parametros_motor_inducao,"R o , X o {\displaystyle R_{\text{o}},X_{\text{o}}}",resistance & leakage reactance at motor input,Ω,
+parametros_motor_inducao,"R TE , X TE {\displaystyle R_{\text{TE}},X_{\text{TE}}}","Thévenin equivalent resistance & leakage reactance combining R s , X s {\displaystyle R_{\text{s}},X_{\text{s}}} and X m {\displaystyle X_{m}}",Ω,
+parametros_motor_inducao,T em {\displaystyle T_{\text{em}}},electromagnetic torque,Nm or ft-lb,
+parametros_motor_inducao,T max {\displaystyle T_{\text{max}}},breakdown torque,Nm or ft-lb,
+parametros_motor_inducao,V s {\displaystyle V_{\text{s}}},impressed stator phase voltage,V,
+parametros_motor_inducao,X m {\displaystyle X_{\text{m}}},magnetizing reactance,Ω,
+parametros_motor_inducao,X {\displaystyle X},X s + X r ′ {\displaystyle X_{s}+X_{r}'},Ω,
+parametros_motor_inducao,Z s {\displaystyle Z_{\text{s}}},stator or primary impedance,Ω,
+parametros_motor_inducao,Z r ′ {\displaystyle Z_{\text{r}}'},rotor or secondary impedance referred to the primary,Ω,
+parametros_motor_inducao,Z o {\displaystyle Z_{\text{o}}},impedance at motor stator or primary input,Ω,
+parametros_motor_inducao,Z {\displaystyle Z},combined rotor or secondary and magnetizing impedance,Ω,
+parametros_motor_inducao,Z TE {\displaystyle Z_{\text{TE}}},"Thévenin equivalent circuit impedance, R TE + X TE {\displaystyle R_{\text{TE}}+X_{\text{TE}}}",Ω,
+parametros_motor_inducao,ω r {\displaystyle \omega _{\text{r}}},rotor speed,rad/s,
+parametros_motor_inducao,ω s {\displaystyle \omega _{\text{s}}},synchronous speed,rad/s,
+parametros_motor_inducao,Y {\displaystyle Y},= G + j B = 1 Z = 1 R + j X = R Z 2 − j X Z 2 {\displaystyle =G+jB={\frac {1}{Z}}={\frac {1}{R+jX}}={\frac {R}{Z^{2}}}-{\frac {jX}{Z^{2}}}},S or Ʊ,
+parametros_motor_inducao,| Z | {\displaystyle \left\vert Z\right\vert },R 2 + X 2 {\displaystyle {\sqrt {R^{2}+X^{2}}}},Ω,

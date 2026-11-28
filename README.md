@@ -11,7 +11,7 @@ FIAP · Inteligência Artificial · 2º semestre de 2026
 ## O que foi feito
 
 - Documentação final do Digital Twin Forzy com foco nos robôs RPA: objetivo, tecnologias e arquitetura final.
-- Quadro comparando a Sprint 3 (`RPASPRINT3`) com a versão final (`FORZY-PRINCIPAL`). Os principais avanços foram:
+- Quadro comparando a Sprint 3 (pasta `sprint3/`) com a versão final (pasta `sistema_final/`). Os principais avanços foram:
   - OCR de plaqueta com IA;
   - Copiloto que gera Ordem de Serviço automática;
   - alerta crítico na tela;
@@ -32,3 +32,14 @@ FIAP · Inteligência Artificial · 2º semestre de 2026
 | `documentacao_final_rpa.md` | Mesmo conteúdo em Markdown |
 | `testes/test_rpa.py` | Testes automáticos (pytest) |
 | `evidencias/` | Gráficos, resultado dos testes e script que gera tudo |
+
+## Estrutura do repositório
+
+| Pasta / arquivo | Conteúdo |
+|---|---|
+| `Sprint4_RPA_Documentacao_Final.pdf` | **Documentação final (entregável)** |
+| `Resumo_Sprint4_rpa.pdf` | Resumo do que foi feito |
+| `sprint3/` | Entrega da Sprint 3 (código Streamlit, robôs RPA, banco SQLite, dados do scraping e vídeo `SPRINT 3 VIDEO.mp4`) |
+| `sistema_final/` | Versão final do IMS Forzy (HTML/JS + robôs Python), usada na apresentação |
+| `testes/` | 8 testes automáticos dos robôs: `python -m pytest -q testes` |
+| `evidencias/` | Gráficos, prints das telas e script que gera as evidências |

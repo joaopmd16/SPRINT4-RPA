@@ -41,7 +41,7 @@ Cada robô grava o que fez num **log de execução** (status, quantidade process
 
 # 2. Comparativo de evolução (Sprint 3 → apresentação final)
 
-A Sprint 3 foi entregue em 20/08/2026 (repositório `RPASPRINT3`). A versão final é a do repositório `FORZY-PRINCIPAL`, com commits de 24/08 a 24/10/2026.
+A Sprint 3 foi entregue em 20/08/2026 (pasta `sprint3/`). A versão final está na pasta `sistema_final/`, com as mudanças feitas de 24/08 a 24/10/2026.
 
 | Automação / aspecto | Sprint 3 | Versão final | Evidência |
 |---|---|---|---|
@@ -163,8 +163,8 @@ As capturas abaixo são da versão final do IMS Forzy (a mesma publicada em forz
 
 # 5. Referências e repositórios
 
-- Sprint 3: https://github.com/joaopmd16/RPASPRINT3 (vídeo: https://canva.link/dd1kuinry474z9i)
-- Versão final: https://github.com/joaopmd16/FORZY-PRINCIPAL
+- Sprint 3 (código, banco e vídeo `SPRINT 3 VIDEO.mp4`): pasta `sprint3/` deste repositório.
+- Versão final do sistema (IMS Forzy): pasta `sistema_final/` deste repositório.
 - Testes e evidências desta sprint: pastas `testes/` e `evidencias/` desta entrega.
 - ISO 10816-3 – Vibração mecânica. NEMA MG-1 – Motors and Generators. ANSI/ISA-18.2-2016 – Management of Alarm Systems.
 - Documentação: Streamlit, BeautifulSoup, OpenAI API (visão).

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<!-- vision.html: pagina unica com todas as telas do site -->
+
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMS · Forzy</title>
+<link rel="stylesheet" href="styles.css?v=33">
+<script>
+try{if(!localStorage.getItem('fz-sessao')&&!sessionStorage.getItem('fz-sessao'))document.documentElement.classList.add('fz-sem-sessao')}catch(e){}</script>
+</head>
+<body>
+
+<div class="app" id="app-shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect class="sq" x="15" y="6" width="21" height="27" rx="9" transform="rotate(11 25.5 19.5)"></rect><rect class="mn" x="4" y="5" width="24" height="30" rx="12"></rect></svg>
+      <span class="logo-text">IMS · Forzy</span>
+    </div>
+
+    <!-- menu dividido em 3 secoes: Operacao, Automacao e IA, Analise -->
+    <div class="fz-nav-sec">Operação</div>
+    <nav class="nav-group nav-group-flat">
+      <button class="nav-item active" data-screen="inicio">
+        <i data-lucide="home"></i><span class="lbl">Início</span>
+      </button>
+      <button class="nav-item" data-screen="dashboard">
+        <i data-lucide="layout-dashboard"></i><span class="lbl">Monitoramento</span>
+      </button>
+      <button class="nav-item" data-screen="cadastro">
+        <i data-lucide="clipboard-list"></i><span class="lbl">Ativos</span>
+      </button>
+    </nav>
+
+    <div class="fz-nav-sec">Automação e IA</div>
+    <nav class="nav-group nav-group-flat">
+      <button class="nav-item" data-screen="iot" data-perfil="admin">
+        <i data-lucide="cpu"></i><span class="lbl">Sensores &amp; Automação</span>
+      </button>
+      <button class="nav-item" data-screen="assistente">
+        <i data-lucide="bot"></i><span class="lbl">Assistente IA</span><span class="fz-nav-dot" id="navAssistenteDot"></span>
+      </button>
+    </nav>
+
+    <div class="fz-nav-sec">Análise</div>
+    <nav class="nav-group nav-group-flat">
+      <button class="nav-item" data-screen="diagnostico">
+        <i data-lucide="stethoscope"></i><span class="lbl">Diagnóstico</span>
+      </button>
+      <button class="nav-item" data-screen="governanca" data-perfil="admin">
+        <i data-lucide="shield-check"></i><span class="lbl">Governança</span>
+      </button>
+    </nav>
+
+    <div class="theme-switch">
+      <i data-lucide="sun" class="ic-sun"></i>
+      <button class="switch" id="themeToggle" aria-label="Toggle theme"></button>
+      <i data-lucide="moon" class="ic-moon"></i>
+    </div>
+    <div class="copyright">
+      <i data-lucide="copyright"></i><span>Forzy · 2026</span>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <div class="search" style="position:relative">
+        <input type="text" id="topbar-search" placeholder="Buscar tela, ativo, motor..." autocomplete="off">
+        <i data-lucide="search"></i>
+        <div id="topbar-search-results"></div>
+      </div>
+      <div class="pill-card date-card" id="topbar-clock"></div>
+      <div class="pill-card icon-card" id="topbar-bell" title="Alertas" style="position:relative">
+        <i data-lucide="bell"></i>
+        <span id="topbar-bell-dot" style="display:none"></span>
+        <div id="topbar-bell-panel"></div>
+      </div>
+      <button class="pill-card fz-visao" id="fzVisaoToggle" type="button" role="switch" aria-checked="true"
+              title="Alterna entre a visão do Operador (simples e direta) e a do Analista (completa)">
+        <span class="fz-visao-col">
+          <span class="fz-visao-lbl">Visão</span>
+          <span class="fz-visao-txt">Analista</span>
+        </span>
+        <span class="fz-visao-track"><span class="fz-visao-knob"></span></span>
+      </button>
+      <div style="position:relative">
+        <button class="avatar-card" id="topbar-account" title="Conta">
+          <i data-lucide="user"></i>
+        </button>
+        <div id="topbar-account-menu">
+          <div id="topbar-user-info"></div>
+          <hr style="border-color:rgba(255,255,255,.08);margin:6px 0">
+          <button id="topbar-perfil-toggle" title="Alterna entre a visão do operador e a do admin">Modo: <b>Admin</b></button>
+          <hr style="border-color:rgba(255,255,255,.08);margin:6px 0">
+          <button id="topbar-users" class="fz-so-admin-conta" title="Criar, remover e redefinir senha de usuários">Usuários</button>
+          <button id="topbar-edit-profile">Meu perfil</button>
+          <button id="topbar-signout">Sair</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="screen" id="screen-dashboard">
+      <div class="fz-dash">
+        <div class="page-head">
+          <div>
+            <div class="fz-eyebrow">Forzy · Monitoramento Industrial</div>
+            <h1 class="page-title">Monitoramento</h1>
+          </div>
+          <div class="fz-toolbar" id="fzToolbar"></div>
+        </div>
+
+        <div class="fz-sourcebar" id="fzSourceBar"></div>
+
+        <div class="fz-tabs" id="fzTabs">
+          <span class="fz-tabs-lbl">Monitoramento</span>
+          <button class="fz-tab active" data-tab="mon">Visão Geral</button>
+          <button class="fz-tab" data-tab="hist">Histórico</button>
+          <button class="fz-tab" data-tab="ml" data-perfil="admin">Baseline ML</button>
+          <span class="fz-tabs-sep"></span>
+          <span class="fz-tabs-lbl">Planta</span>
+          <button class="fz-tab" data-goto-scada="p2d">2D</button>
+          <button class="fz-tab" data-goto-scada="p3d">Vista 3D</button>
+          <button class="fz-tab" data-goto-scada="hist">Hist. da Planta</button>
+        </div>
+
+        <div class="fz-panel active" data-panel="mon"  id="fzPanel-mon"></div>
+        <div class="fz-panel"        data-panel="hist" id="fzPanel-hist"></div>
+        <div class="fz-panel"        data-panel="ml"   id="fzPanel-ml"></div>
+      </div>
+
+    </section>
+
+    <section class="screen active" id="screen-inicio">
+      <div class="fz-dash">
+
+        <div class="fz-hero-bar fz-hero-compact">
+          <div class="fz-hero-meta">
+            <span class="fz-badge fz-badge-ok" id="inicioStatus">—</span>
+            <div class="fz-hero-time" id="inicioTime">—</div>
+          </div>
+          <button class="fz-icon-btn" id="inicioSettingsBtn" title="Fonte de dados &amp; auto-refresh" aria-expanded="false">⚙️</button>
+        </div>
+
+        <div class="fz-controls-drop" id="inicioControlsDrop">
+          <div class="fz-sourcebar" id="inicioControls"></div>
+        </div>
+        <div class="fz-progress" id="inicioProgress" hidden>
+          <span class="p-lbl">—</span>
+          <div class="track"><div class="fill" style="width:0%"></div></div>
+        </div>
+
+        <div id="inicioSel"></div>
+        <div class="fz-resumo" id="inicioResumo"></div>
+
+        <h3 class="fz-h" id="inicioTitulo">Motores da fábrica</h3>
+        <div id="inicioAssets"></div>
+
+        <div class="fz-h-row">
+          <h3 class="fz-h">Alertas Recentes</h3>
+          <button class="fz-icon-btn" id="inicioExport" title="Exportar dataset CSV">📥</button>
+        </div>
+        <div class="fz-activity">
+          <div class="fz-card fz-log" id="inicioLog"></div>
+          <div class="fz-side">
+            <div class="fz-actions-label">Ações Rápidas</div>
+            <button class="fz-btn ghost" data-goto="dashboard">Abrir Monitoramento</button>
+            <button class="fz-btn ghost" data-goto="diagnostico">Abrir Diagnóstico</button>
+            <button class="fz-btn ghost" id="inicioRefresh" hidden>Reiniciar dataset</button>
+            <div class="fz-iso">
+              <div class="iso-lbl">Referência ISO</div>
+              <div class="iso-row">Normal &nbsp;<b style="color:var(--fz-ok)">&lt; 1,8 mm/s</b></div>
+              <div class="iso-row">Alerta &nbsp;<b style="color:var(--fz-warn)">1,8 – 4,5</b></div>
+              <div class="iso-row">Alarme &nbsp;<b style="color:var(--fz-bad)">&gt; 4,5 mm/s</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fz-foot">
+          <span>IMS · Forzy Industrial Monitoring System</span>
+          <span>Sensor: Pepperl+Fuchs VIM32PL · ISO 10816 / 20816</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="screen" id="screen-navegacao">
+      <div class="fz-dash">
+        <div class="fz-tabs fz-group-tabs" data-group="ativos">
+          <button class="fz-tab" data-screen="cadastro">Lista de Ativos</button>
+          <button class="fz-tab active" data-screen="navegacao">Plantas &amp; Áreas</button>
+        </div>
+        <div class="page-head">
+          <div>
+            <div class="fz-eyebrow">Gestão · Planta</div>
+            <h1 class="page-title">Navegação da Planta</h1>
+          </div>
+        </div>
+        <div class="fz-card" id="navBusca"></div>
+        <div class="fz-card" id="navDrill"></div>
+        <div id="navDetalhe"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-cadastro">
+      <div class="fz-dash">
+        <div class="fz-tabs fz-group-tabs" data-group="ativos">
+          <button class="fz-tab active" data-screen="cadastro">Lista de Ativos</button>
+          <button class="fz-tab" data-screen="navegacao">Plantas &amp; Áreas</button>
+        </div>
+        <div class="page-head">
+          <div>
+            <div class="fz-eyebrow">Gestão · Ativos</div>
+            <h1 class="page-title">Cadastro de Ativos</h1>
+            <div class="fz-hero-sub">Lista · Novo · Editar · Dashboard do Ativo</div>
+          </div>
+        </div>
+        <div class="fz-tabs" id="cadTabs">
+          <button class="fz-tab active" data-ctab="lista">Lista de Ativos</button>
+          <button class="fz-tab" data-ctab="novo">Novo Ativo</button>
+          <button class="fz-tab" data-ctab="editar">Editar Ativo</button>
+          <button class="fz-tab" data-ctab="locais">Plantas &amp; Áreas</button>
+          <button class="fz-tab" data-ctab="dash">Dashboard do Ativo</button>
+        </div>
+        <div class="fz-cpanel active" data-cpanel="lista"  id="cadLista"></div>
+        <div class="fz-cpanel"        data-cpanel="novo"   id="cadNovo"></div>
+        <div class="fz-cpanel"        data-cpanel="editar" id="cadEditar"></div>
+        <div class="fz-cpanel"        data-cpanel="locais" id="cadLocais"></div>
+        <div class="fz-cpanel"        data-cpanel="dash"   id="cadDash"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-rpa">
+      <div class="fz-dash">
+        <div class="fz-tabs fz-group-tabs" data-group="sensores">
+          <button class="fz-tab" data-screen="iot">IoT ao Vivo</button>
+          <button class="fz-tab active" data-screen="rpa">RPA</button>
+          <button class="fz-tab" data-screen="pipeline">Pipeline</button>
+        </div>
+        <div class="page-head">
+          <div>
+            <div class="fz-eyebrow">Gestão · Automação</div>
+            <h1 class="page-title">RPA — Automação</h1>
+          </div>
+        </div>
+        <div class="fz-tabs" id="rpaTabs">
+          <button class="fz-tab active" data-rtab="assoc">Associação de TAGs</button>
+          <button class="fz-tab" data-rtab="status">Atualizar Status</button>
+          <button class="fz-tab" data-rtab="coleta">Coleta de Leitura</button>
+          <button class="fz-tab" data-rtab="logs">Log / Auditoria</button>
+        </div>
+        <div class="fz-cpanel active" data-rpanel="assoc"  id="rpaAssoc"></div>
+        <div class="fz-cpanel"        data-rpanel="status" id="rpaStatus"></div>
+        <div class="fz-cpanel"        data-rpanel="coleta" id="rpaColeta"></div>
+        <div class="fz-cpanel"        data-rpanel="logs"   id="rpaLogs"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-pipeline">
+      <div class="fz-dash">
+        <div class="fz-tabs fz-group-tabs" data-group="sensores">
+          <button class="fz-tab" data-screen="iot">IoT ao Vivo</button>
+          <button class="fz-tab" data-screen="rpa">RPA</button>
+          <button class="fz-tab active" data-screen="pipeline">Pipeline</button>
+        </div>
+        <div class="page-head">
+          <div>
+            <div class="fz-eyebrow">Gestão · Pipeline</div>
+            <h1 class="page-title">Pipeline</h1>
+          </div>
+        </div>
+        <div class="fz-tabs" id="pipeTabs">
+          <button class="fz-tab active" data-ptab="exec">Executar Pipeline</button>
+          <button class="fz-tab" data-ptab="mapa">Mapeamento de Ativos</button>
+          <button class="fz-tab" data-ptab="ocr">OCR com IA</button>
+        </div>
+        <div class="fz-cpanel active" data-ppanel="exec" id="pipeExec"></div>
+        <div class="fz-cpanel"        data-ppanel="mapa" id="pipeMapa"></div>
+        <div class="fz-cpanel"        data-ppanel="ocr"  id="pipeOcr"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-scada">
+      <div class="fz-dash">
+        <div class="page-head">
+          <div>
+            <div class="fz-eyebrow">Forzy · Monitoramento Industrial</div>
+            <h1 class="page-title">Planta (SCADA)</h1>
+          </div>
+        </div>
+        <div class="fz-card" id="scadaPlayer"></div>
+        <div class="fz-row2" id="scadaAlerts"></div>
+        <div class="fz-tabs" id="scadaTabs">
+          <span class="fz-tabs-lbl">Monitoramento</span>
+          <button class="fz-tab" data-goto-mon="mon">Visão Geral</button>
+          <button class="fz-tab" data-goto-mon="hist">Histórico</button>
+          <button class="fz-tab" data-goto-mon="ml" data-perfil="admin">Baseline ML</button>
+          <span class="fz-tabs-sep"></span>
+          <span class="fz-tabs-lbl">Planta</span>
+          <button class="fz-tab active" data-stab="p2d">2D</button>
+          <button class="fz-tab" data-stab="p3d">Vista 3D</button>
+          <button class="fz-tab" data-stab="hist">Hist. da Planta</button>
+        </div>
+        <div class="fz-cpanel active" data-spanel="p2d"  id="scada2d"></div>
+        <div class="fz-cpanel"        data-spanel="p3d"  id="scada3d"></div>
+        <div class="fz-cpanel"        data-spanel="hist" id="scadaHist"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-iot">
+      <div class="fz-dash">
+        <div class="fz-tabs fz-group-tabs" data-group="sensores">
+          <button class="fz-tab active" data-screen="iot">IoT ao Vivo</button>
+          <button class="fz-tab" data-screen="rpa">RPA</button>
+          <button class="fz-tab" data-screen="pipeline">Pipeline</button>
+        </div>
+        <div class="page-head">
+          <div>
+            <div class="fz-eyebrow">Planta &amp; Sensores</div>
+            <h1 class="page-title">IoT ESP32</h1>
+          </div>
+        </div>
+        <div class="fz-sourcebar" id="iotConfig"></div>
+        <div class="fz-row3" id="iotCards"></div>
+        <h3 class="fz-h">Leituras em Tempo Real</h3>
+        <div class="fz-kpibar" id="iotKpis"></div>
+        <div class="fz-card" id="iotChartVel"></div>
+        <div class="fz-row2">
+          <div class="fz-card" id="iotChartAcel"></div>
+          <div class="fz-card" id="iotChartTemp"></div>
+        </div>
+        <div id="iotXyz"></div>
+        <details class="fz-details" id="iotHelp"></details>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-assistente">
+      <div class="fz-dash">
+        <div id="fz-chat-screen"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-diagnostico">
+      <div class="fz-dash">
+        <div class="page-head">
+          <div>
+            <div class="fz-eyebrow">Forzy · Manutenção Preditiva</div>
+            <h1 class="page-title">Diagnóstico</h1>
+            <div class="fz-hero-sub" id="fzDiagSub">Investigação da falha, causa raiz, projeção de degradação e Ordem de Serviço</div>
+          </div>
+        </div>
+        <div id="diagSel"></div>
+        <div id="diagFaixa"></div>
+        <div class="fz-tabs" id="fzDiagTabs">
+          <button class="fz-tab active" data-dtab="investigacao" data-perfil="admin">Investigação</button>
+          <button class="fz-tab" data-dtab="rca" data-perfil="admin">Causa Raiz</button>
+          <button class="fz-tab" data-dtab="preditivo" data-perfil="admin">Projeção de Falha</button>
+          <button class="fz-tab" data-dtab="os">Ordem de Serviço</button>
+        </div>
+        <div class="fz-panel active" data-dpanel="investigacao"><div id="investigacaoRoot"></div></div>
+        <div class="fz-panel" data-dpanel="rca"><div id="rcaRoot"></div></div>
+        <div class="fz-panel" data-dpanel="preditivo"><div id="preditivoRoot"></div></div>
+        <div class="fz-panel" data-dpanel="os"><div id="copilotoRoot"></div></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-governanca">
+      <div class="fz-dash">
+        <div class="page-head">
+          <div>
+            <div class="fz-eyebrow">Forzy · Governança de IA</div>
+            <h1 class="page-title">Governança</h1>
+            <div class="fz-hero-sub">KPIs estratégicos, Metric Contract, Circuit Breaker, trilha de auditoria e fairness</div>
+          </div>
+        </div>
+        <div id="governancaRoot"></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="fz-alert-rail" id="fzAlertRail" aria-label="Log de alertas">
+    <button class="fz-rail-toggle" id="fzRailToggle" type="button" title="Recolher painel de alertas">›</button>
+    <div class="fz-rail-body" id="fzAlertRailBody"></div>
+  </aside>
+</div>
+
+<div class="screen login-wrap" id="screen-login">
+  <div class="login">
+    <div class="login-form">
+      <div class="brand">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect class="sq" x="15" y="6" width="21" height="27" rx="9" transform="rotate(11 25.5 19.5)"></rect><rect class="mn" x="4" y="5" width="24" height="30" rx="12"></rect></svg>
+        <span class="logo-text">IMS · Forzy</span>
+      </div>
+      <h1 class="login-h">Acesse sua conta</h1>
+
+      <div id="login-error" style="display:none;background:rgba(231,76,60,.15);border:1px solid rgba(231,76,60,.4);border-radius:8px;padding:8px 12px;font-size:13px;color:#e74c3c;margin-bottom:12px"></div>
+
+      <div class="field-label">Usuário</div>
+      <div class="field">
+        <i data-lucide="user"></i>
+        <input type="text" id="login-user" placeholder="nome.sobrenome" autocomplete="username" autocapitalize="none" spellcheck="false">
+      </div>
+
+      <div class="field-label">Senha</div>
+      <div class="field">
+        <i data-lucide="lock"></i>
+        <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+      </div>
+
+      <div class="login-meta">
+        <label class="remember">
+          <input type="checkbox" id="login-remember" checked>
+          <span class="box"><i data-lucide="check"></i></span> Manter conectado
+        </label>
+        <a class="link" href="#" id="login-forgot">Esqueceu a senha?</a>
+      </div>
+
+      <button class="btn-login" id="doLogin">Entrar</button>
+      <div class="login-hint" id="login-hint" hidden>Primeiro acesso: <b>joao.franco</b> · senha <b>forzy123</b></div>
+
+      <div class="copyright" style="margin-top:24px">
+        <i data-lucide="copyright"></i><span>IMS · Forzy — Sistema interno</span>
+      </div>
+    </div>
+
+    <div class="showcase">
+      <img class="sph1" src="assets/sphere-hero.png" alt="">
+      <img class="sph2" src="assets/sphere-torus.png" alt="">
+      <div class="brand">
+        <svg class="logo-mark inv" viewBox="0 0 40 40" aria-hidden="true"><rect class="sq" x="15" y="6" width="21" height="27" rx="9" transform="rotate(11 25.5 19.5)"></rect><rect class="mn" x="4" y="5" width="24" height="30" rx="12"></rect></svg>
+        <span class="logo-text">IMS · Forzy</span>
+      </div>
+      <h2 class="showcase-h">Bombas monitoradas, falhas previstas, manutenção na hora certa.</h2>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="data/forzy-data.js"></script>
+<script src="data/forzy-model.js?v=1"></script>
+<script src="modelo.js?v=2"></script>
+<script src="forzy-store.js?v=8"></script>
+<script src="fabrica.js?v=1"></script>
+<script src="forzy.js?v=23"></script>
+<script src="inicio.js?v=9"></script>
+<script src="cadastro.js?v=12"></script>
+<script src="ativo-dados.js?v=2"></script>
+<script src="gestao.js?v=6"></script>
+<script src="scada.js?v=4"></script>
+<script src="iot.js?v=7"></script>
+<script src="perfil.js?v=3"></script>
+<script src="auth.js?v=1"></script>
+<script src="topbar.js?v=14"></script>
+<script src="app.js?v=11"></script>
+<script src="nav-v2.js?v=6"></script>
+<script src="config.js" onerror="void 0"></script>
+<script src="assistant.js?v=11"></script>
+<script src="assistente-screen.js?v=15"></script>
+<script src="alerta-critico.js?v=3"></script>
+<script src="alert-rail.js?v=2"></script>
+<script src="copiloto.js?v=5"></script>
+<script src="forzy-fmea.js?v=1"></script>
+<script src="forzy-bi.js?v=2"></script>
+<script src="forzy-gov.js?v=1"></script>
+<script src="forzy-audit.js?v=1"></script>
+<script src="investigacao.js?v=2"></script>
+<script src="rca.js?v=1"></script>
+<script src="preditivo.js?v=2"></script>
+<script src="governanca.js?v=1"></script>
+</body>
+</html>

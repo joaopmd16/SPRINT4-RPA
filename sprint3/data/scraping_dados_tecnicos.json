@@ -1,0 +1,273 @@
+{
+  "gerado_em": "2026-08-20 20:19:32",
+  "fontes": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Electric_motor",
+      "status": "ok",
+      "registros": 14
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Induction_motor",
+      "status": "ok",
+      "registros": 34
+    }
+  ],
+  "comparacao_tipos_motor": [
+    {
+      "tipo_motor": "Brushed DC",
+      "vantagens": "Simple speed control Low initial cost",
+      "desvantagens": "Maintenance (brushes) Medium lifespan Costly commutator and brushes",
+      "aplicacao_tipica": "Steel mills Paper making machines Treadmill exercisers Automotive accessories"
+    },
+    {
+      "tipo_motor": "Brushless DC motor (BLDC or BLDM)",
+      "vantagens": "Long lifespan Low maintenance High efficiency",
+      "desvantagens": "Higher initial cost Requires EC controller with closed-loop control",
+      "aplicacao_tipica": "Rigid (\"hard\") disk drives CD/DVD players Electric vehicles RC Vehicles UAVs"
+    },
+    {
+      "tipo_motor": "Switched reluctance motor (SRM)",
+      "vantagens": "Long lifespan Low maintenance High efficiency No permanent magnets Low cost Simple construction",
+      "desvantagens": "Mechanical resonance possible High iron losses Open or vector control and parallel operation impossible Requires EC controller [ 85 ]",
+      "aplicacao_tipica": "Appliances Electric Vehicles Textile mills Aircraft applications"
+    },
+    {
+      "tipo_motor": "Universal motor",
+      "vantagens": "High starting torque Compact High speed",
+      "desvantagens": "Maintenance (brushes) Shorter lifespan Usually acoustically noisy Only small ratings are economical",
+      "aplicacao_tipica": "Handheld power tools Blenders Vacuum cleaners Insulation blowers"
+    },
+    {
+      "tipo_motor": "AC polyphase squirrel-cage or wound-rotor induction motor (SCIM or WRIM, resp.)",
+      "vantagens": "Self-starting Low cost Robust Reliable Ratings to 1+ MW Standardized types",
+      "desvantagens": "High starting current Lower efficiency due to need for magnetization",
+      "aplicacao_tipica": "Fixed-speed (traditionally) SCIM the world's workhorse especially in low-performance applications of all types Variable-speed (traditionally) low-performance variable-torque pumps, fans, blowers and compressors. Variable-speed (increasingly) other high-performance constant-torque and constant-power or dynamic loads."
+    },
+    {
+      "tipo_motor": "AC SCIM split-phase capacitor-start",
+      "vantagens": "High power high starting torque",
+      "desvantagens": "Speed slightly below synchronous Starting switch or relay required",
+      "aplicacao_tipica": "Appliances Stationary Power Tools"
+    },
+    {
+      "tipo_motor": "AC SCIM split-phase capacitor-run",
+      "vantagens": "Moderate power High starting torque No starting switch Comparatively long life",
+      "desvantagens": "Speed slightly below synchronous Slightly more costly",
+      "aplicacao_tipica": "Industrial blowers Industrial machinery"
+    },
+    {
+      "tipo_motor": "AC SCIM split-phase, auxiliary start winding",
+      "vantagens": "Moderate power Low starting torque",
+      "desvantagens": "Speed slightly below synchronous Starting switch or relay required",
+      "aplicacao_tipica": "Appliances Stationary power tools"
+    },
+    {
+      "tipo_motor": "AC induction shaded-pole motor",
+      "vantagens": "Low cost Long life",
+      "desvantagens": "Speed slightly below synchronous Low starting torque Small ratings low efficiency",
+      "aplicacao_tipica": "Fans appliances record players"
+    },
+    {
+      "tipo_motor": "Wound-rotor synchronous motor (WRSM)",
+      "vantagens": "Synchronous speed Inherently more efficient",
+      "desvantagens": "More costly Low power factor",
+      "aplicacao_tipica": "Industrial motors"
+    },
+    {
+      "tipo_motor": "Hysteresis motor",
+      "vantagens": "Accurate speed control Low noise No vibration High starting torque",
+      "desvantagens": "Very low efficiency",
+      "aplicacao_tipica": "Clocks Timers Sound producing or recording equipment Hard drive Capstan drive"
+    },
+    {
+      "tipo_motor": "Synchronous reluctance motor (SyRM)",
+      "vantagens": "Equivalent to SCIM except more robust, more efficient, runs cooler, smaller footprint Competes with PM synchronous motor without demagnetization issues",
+      "desvantagens": "Requires a controller Not widely available High cost",
+      "aplicacao_tipica": "Appliances Electric vehicles Textile mills Aircraft applications"
+    },
+    {
+      "tipo_motor": "Pancake or axial rotor motors [ 81 ]",
+      "vantagens": "Compact design Simple speed control",
+      "desvantagens": "Medium cost Medium lifespan",
+      "aplicacao_tipica": "Office Equipment Fans/Pumps Fast industrial and military servos"
+    },
+    {
+      "tipo_motor": "Stepper motor",
+      "vantagens": "Precision positioning High holding torque",
+      "desvantagens": "Some can be costly Require a controller",
+      "aplicacao_tipica": "Positioning in printers and floppy disc drives; industrial machine tools"
+    }
+  ],
+  "parametros_motor_inducao": [
+    {
+      "simbolo": "",
+      "descricao": "",
+      "unidade": "Units"
+    },
+    {
+      "simbolo": "f {\\displaystyle f}",
+      "descricao": "stator source frequency",
+      "unidade": "Hz"
+    },
+    {
+      "simbolo": "f s {\\displaystyle f_{\\text{s}}}",
+      "descricao": "stator synchronous frequency",
+      "unidade": "Hz"
+    },
+    {
+      "simbolo": "n r {\\displaystyle n_{\\text{r}}}",
+      "descricao": "rotor speed in revolutions per minute",
+      "unidade": "rpm"
+    },
+    {
+      "simbolo": "n s {\\displaystyle n_{\\text{s}}}",
+      "descricao": "synchronous speed in revolutions per minute",
+      "unidade": "rpm"
+    },
+    {
+      "simbolo": "I s {\\displaystyle I_{\\text{s}}}",
+      "descricao": "stator or primary current",
+      "unidade": "A"
+    },
+    {
+      "simbolo": "I r ′ {\\displaystyle I_{\\text{r}}'}",
+      "descricao": "rotor or secondary current referred to stator side",
+      "unidade": "A"
+    },
+    {
+      "simbolo": "I m {\\displaystyle I_{\\text{m}}}",
+      "descricao": "magnetizing current",
+      "unidade": "A"
+    },
+    {
+      "simbolo": "P em {\\displaystyle P_{\\text{em}}}",
+      "descricao": "electromechanical power",
+      "unidade": "W or hp"
+    },
+    {
+      "simbolo": "P gap {\\displaystyle P_{\\text{gap}}}",
+      "descricao": "air gap power",
+      "unidade": "W"
+    },
+    {
+      "simbolo": "P r {\\displaystyle P_{\\text{r}}}",
+      "descricao": "rotor copper losses",
+      "unidade": "W"
+    },
+    {
+      "simbolo": "P o {\\displaystyle P_{\\text{o}}}",
+      "descricao": "input power",
+      "unidade": "W"
+    },
+    {
+      "simbolo": "P h {\\displaystyle P_{\\text{h}}}",
+      "descricao": "core loss",
+      "unidade": "W"
+    },
+    {
+      "simbolo": "P f {\\displaystyle P_{\\text{f}}}",
+      "descricao": "friction and windage loss",
+      "unidade": "W"
+    },
+    {
+      "simbolo": "P rl {\\displaystyle P_{\\text{rl}}}",
+      "descricao": "running light watts input",
+      "unidade": "W"
+    },
+    {
+      "simbolo": "P sl {\\displaystyle P_{\\text{sl}}}",
+      "descricao": "stray-load loss",
+      "unidade": "W"
+    },
+    {
+      "simbolo": "R s , X s {\\displaystyle R_{\\text{s}},X_{\\text{s}}}",
+      "descricao": "stator or primary resistance and leakage reactance",
+      "unidade": "Ω"
+    },
+    {
+      "simbolo": "R r ′ , X r ′ {\\displaystyle R_{\\text{r}}',X_{\\text{r}}'}",
+      "descricao": "rotor or secondary resistance & leakage reactance referred to the stator side",
+      "unidade": "Ω"
+    },
+    {
+      "simbolo": "R o , X o {\\displaystyle R_{\\text{o}},X_{\\text{o}}}",
+      "descricao": "resistance & leakage reactance at motor input",
+      "unidade": "Ω"
+    },
+    {
+      "simbolo": "R TE , X TE {\\displaystyle R_{\\text{TE}},X_{\\text{TE}}}",
+      "descricao": "Thévenin equivalent resistance & leakage reactance combining R s , X s {\\displaystyle R_{\\text{s}},X_{\\text{s}}} and X m {\\displaystyle X_{m}}",
+      "unidade": "Ω"
+    },
+    {
+      "simbolo": "T em {\\displaystyle T_{\\text{em}}}",
+      "descricao": "electromagnetic torque",
+      "unidade": "Nm or ft-lb"
+    },
+    {
+      "simbolo": "T max {\\displaystyle T_{\\text{max}}}",
+      "descricao": "breakdown torque",
+      "unidade": "Nm or ft-lb"
+    },
+    {
+      "simbolo": "V s {\\displaystyle V_{\\text{s}}}",
+      "descricao": "impressed stator phase voltage",
+      "unidade": "V"
+    },
+    {
+      "simbolo": "X m {\\displaystyle X_{\\text{m}}}",
+      "descricao": "magnetizing reactance",
+      "unidade": "Ω"
+    },
+    {
+      "simbolo": "X {\\displaystyle X}",
+      "descricao": "X s + X r ′ {\\displaystyle X_{s}+X_{r}'}",
+      "unidade": "Ω"
+    },
+    {
+      "simbolo": "Z s {\\displaystyle Z_{\\text{s}}}",
+      "descricao": "stator or primary impedance",
+      "unidade": "Ω"
+    },
+    {
+      "simbolo": "Z r ′ {\\displaystyle Z_{\\text{r}}'}",
+      "descricao": "rotor or secondary impedance referred to the primary",
+      "unidade": "Ω"
+    },
+    {
+      "simbolo": "Z o {\\displaystyle Z_{\\text{o}}}",
+      "descricao": "impedance at motor stator or primary input",
+      "unidade": "Ω"
+    },
+    {
+      "simbolo": "Z {\\displaystyle Z}",
+      "descricao": "combined rotor or secondary and magnetizing impedance",
+      "unidade": "Ω"
+    },
+    {
+      "simbolo": "Z TE {\\displaystyle Z_{\\text{TE}}}",
+      "descricao": "Thévenin equivalent circuit impedance, R TE + X TE {\\displaystyle R_{\\text{TE}}+X_{\\text{TE}}}",
+      "unidade": "Ω"
+    },
+    {
+      "simbolo": "ω r {\\displaystyle \\omega _{\\text{r}}}",
+      "descricao": "rotor speed",
+      "unidade": "rad/s"
+    },
+    {
+      "simbolo": "ω s {\\displaystyle \\omega _{\\text{s}}}",
+      "descricao": "synchronous speed",
+      "unidade": "rad/s"
+    },
+    {
+      "simbolo": "Y {\\displaystyle Y}",
+      "descricao": "= G + j B = 1 Z = 1 R + j X = R Z 2 − j X Z 2 {\\displaystyle =G+jB={\\frac {1}{Z}}={\\frac {1}{R+jX}}={\\frac {R}{Z^{2}}}-{\\frac {jX}{Z^{2}}}}",
+      "unidade": "S or Ʊ"
+    },
+    {
+      "simbolo": "| Z | {\\displaystyle \\left\\vert Z\\right\\vert }",
+      "descricao": "R 2 + X 2 {\\displaystyle {\\sqrt {R^{2}+X^{2}}}}",
+      "unidade": "Ω"
+    }
+  ]
+}

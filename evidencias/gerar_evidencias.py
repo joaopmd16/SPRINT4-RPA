@@ -1,10 +1,12 @@
-"""Evidencias RPA (Sprint 4). Rodar de dentro de uma copia do repositorio RPASPRINT3:
-    python gerar_evidencias.py <pasta RPASPRINT3> <arquivo forzy_cloud_log.csv>
+"""Evidencias RPA (Sprint 4). Uso (de preferencia numa copia do repositorio, pois grava no banco da Sprint 3):
+    python evidencias/gerar_evidencias.py   (usa ../sprint3 e ../sistema_final/dados/forzy_cloud_log.csv)
 Roda 20 ciclos do robo de resposta a anomalias e resume os eventos + execucoes do robo agendado."""
 import sys, os, json, collections
 import pandas as pd, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 OUT = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, sys.argv[1]); os.chdir(sys.argv[1])
+S3 = sys.argv[1] if len(sys.argv) > 1 else os.path.join(OUT, "..", "sprint3")
+LOG = sys.argv[2] if len(sys.argv) > 2 else os.path.join(OUT, "..", "sistema_final", "dados", "forzy_cloud_log.csv")
+sys.path.insert(0, S3); os.chdir(S3)
 import database as db; db.init_db()
 from rpa.anomaly_response import executar_ciclo_monitoramento
 import random; random.seed(7)
@@ -22,7 +24,7 @@ if len(ev):
     pd.crosstab(ev["sensor"], ev["severidade"]).plot.barh(ax=ax[1], stacked=True, color={"alerta": "#e9a23b", "critico": "#d64545"})
 ax[1].set_title(f"Eventos gravados por sensor ({len(ev)} no total)")
 fig.tight_layout(); fig.savefig(f"{OUT}/fig_ciclo_anomalias.png", dpi=130)
-c = pd.read_csv(sys.argv[2], dtype={"timestamp": str})
+c = pd.read_csv(LOG, dtype={"timestamp": str})
 ts = pd.to_datetime(c["timestamp"].str[:19])
 dia = (ts.dt.strftime("%d/%m").value_counts().sort_index() / 2).astype(int)
 fig, ax = plt.subplots(figsize=(11, 3.2)); bars = ax.bar(dia.index, dia.values, color="#1f3b63"); ax.set_yscale("log")

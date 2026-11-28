@@ -1,0 +1,22 @@
+# binários pesados / arquivos de design
+*.zip
+*.fig
+*.rar
+sprint_faculdade/
+
+# sistema
+Thumbs.db
+.DS_Store
+
+# configuração local com chaves de API (não commitar!)
+config.js
+*.env
+.env*
+
+.vercel
+.env.local
+
+# contexto local de ferramentas (nao vai pro repositorio)
+.claude/
+CLAUDE.md
+**/.claude/

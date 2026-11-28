@@ -5,7 +5,7 @@
 ## O que foi feito
 
 - Documentação final do Digital Twin Forzy com foco nos robôs RPA: objetivo, tecnologias e arquitetura final.
-- Quadro comparando a Sprint 3 (`RPASPRINT3`) com a versão final (`FORZY-PRINCIPAL`). Os principais avanços foram:
+- Quadro comparando a Sprint 3 (pasta `sprint3/`) com a versão final (pasta `sistema_final/`). Os principais avanços foram:
   - OCR de plaqueta com IA;
   - Copiloto que gera Ordem de Serviço automática;
   - alerta crítico na tela;

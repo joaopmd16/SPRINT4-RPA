@@ -1,10 +1,10 @@
-"""Testes de regressao dos robos RPA (Sprint 4). Copie esta pasta para dentro do repositorio
-RPASPRINT3 (como tests/) e rode:  python -m pytest -q tests
+"""Testes de regressao dos robos RPA (Sprint 4). Rodam contra o codigo da
+Sprint 3 (pasta ../sprint3), usando uma copia temporaria do banco. Rodar:  python -m pytest -q testes
 """
 import sys, shutil, sqlite3
 from pathlib import Path
 import pytest
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[1] / "sprint3"
 sys.path.insert(0, str(RAIZ))
 import database as db
 from rpa import anomaly_response as ar, tag_association as ta, nameplate_pipeline as npl, web_scraper as ws
