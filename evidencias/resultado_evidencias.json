@@ -1,0 +1,24 @@
+{
+  "avaliacoes": 80,
+  "estados": {
+    "normal": 76,
+    "critico": 4
+  },
+  "eventos": 68,
+  "eventos_por_severidade": {
+    "critico": 49,
+    "alerta": 19
+  },
+  "execucoes_log": 390,
+  "status_log": {
+    "sucesso": 371,
+    "parcial": 19
+  },
+  "robo_agendado": {
+    "leituras": 410,
+    "execucoes": 205,
+    "erros": 0,
+    "inicio": "2026-08-24T22:00:10-03:00",
+    "fim": "2026-09-06T20:47:49-03:00"
+  }
+}
