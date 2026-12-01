@@ -17,6 +17,3 @@ config.js
 .env.local
 
 # contexto local de ferramentas (nao vai pro repositorio)
-.claude/
-CLAUDE.md
-**/.claude/
